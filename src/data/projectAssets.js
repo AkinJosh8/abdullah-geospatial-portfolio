@@ -1,3 +1,4 @@
+
 const mapLoaders = {
   "ibadan-land-cover-change": () => import("../assets/maps/optimized/map-01-ibadan.webp"),
   "abuja-urban-growth": () => import("../assets/maps/optimized/map-02-abuja.webp"),
@@ -12,6 +13,22 @@ const mapLoaders = {
   "tartu-green-infrastructure": () => import("../assets/maps/optimized/map-09-tartu.webp"),
   "tartu-ugi-ecosystem-service-deficit": () => import("../assets/maps/optimized/map-09-tartu.webp"),
   "ayetoro-coastal-vulnerability": () => import("../assets/maps/optimized/map-10-ayetoro.webp"),
+};
+
+const cardMapLoaders = {
+  "ibadan-land-cover-change": () => import("../assets/maps/optimized/cards/map-01-ibadan.webp"),
+  "abuja-urban-growth": () => import("../assets/maps/optimized/cards/map-02-abuja.webp"),
+  "lokoja-flood-risk-assessment": () => import("../assets/maps/optimized/cards/map-03-lokoja.webp"),
+  "lagos-public-transport-accessibility": () => import("../assets/maps/optimized/cards/map-04-lagos.webp"),
+  "kano-healthcare-accessibility": () => import("../assets/maps/optimized/cards/map-05-kano.webp"),
+  "northern-nigeria-drought-vegetation-stress": () => import("../assets/maps/optimized/cards/map-06-northern nigeria.webp"),
+  "enugu-land-suitability": () => import("../assets/maps/optimized/cards/map-07-enugu.webp"),
+  "enugu-near-urban-expansion-suitability": () => import("../assets/maps/optimized/cards/map-07-enugu.webp"),
+  "borno-settlement-abandonment-detection": () => import("../assets/maps/optimized/cards/map-08-borno.webp"),
+  "borno-settlement-change": () => import("../assets/maps/optimized/cards/map-08-borno.webp"),
+  "tartu-green-infrastructure": () => import("../assets/maps/optimized/cards/map-09-tartu.webp"),
+  "tartu-ugi-ecosystem-service-deficit": () => import("../assets/maps/optimized/cards/map-09-tartu.webp"),
+  "ayetoro-coastal-vulnerability": () => import("../assets/maps/optimized/cards/map-10-ayetoro.webp"),
 };
 
 const documentLoaders = {
@@ -32,8 +49,9 @@ function resolveAsset(module) {
   return typeof module === "string" ? module : module.default ?? module;
 }
 
-export async function loadProjectMap(project) {
-  const loader = project?.slug ? mapLoaders[project.slug] : null;
+export async function loadProjectMap(project, variant = "detail") {
+  const loaders = variant === "card" ? cardMapLoaders : mapLoaders;
+  const loader = project?.slug ? loaders[project.slug] : null;
   if (!loader) return null;
 
   const module = await loader();

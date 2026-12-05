@@ -1,4 +1,4 @@
-import clientImage from "../assets/images/Hayzed.jpeg"
+import clientImage from "../assets/images/Hayzed.webp"
 
 function Hero() {
     return (
@@ -8,7 +8,7 @@ function Hero() {
                 <div className="hero-content hero-content-split">
                     <div className="hero-identity">
                         <div className="hero-portrait-wrap">
-                            <img src={clientImage} alt="Abdullah Abdazeez Ayomide" className="hero-portrait" />
+                            <img src={clientImage} alt="Abdullah Abdazeez Ayomide" className="hero-portrait" fetchPriority="high" />
                         </div>
                     </div>
 

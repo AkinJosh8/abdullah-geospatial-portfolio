@@ -19,7 +19,7 @@ function ProjectCard({ project }) {
     }
 
     if (!project.document) {
-      loadProjectDocument(project).then((source) => {
+      loadProjectMap(project, "card").then((source) => {
         if (isMounted) {
           setDocumentUrl(source ?? "");
         }
@@ -53,7 +53,7 @@ function ProjectCard({ project }) {
       </div>
 
       <div className="project-map">
-        {mapSrc ? <img src={mapSrc} alt={`${project.title} project visual`} /> : null}
+        {mapSrc ? ( <img src={mapSrc} alt={`${project.title} project visual`} loading="lazy" decoding="async" /> ) : null}
       </div>
 
       <div className="project-info project-info-bottom">
