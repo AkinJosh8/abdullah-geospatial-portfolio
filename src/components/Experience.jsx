@@ -17,7 +17,7 @@ const experiences = [
   },
   {
     number: "02",
-    period: "Dec 2024 – Dec 2025",
+    period: "Jan 2025 – Dec 2025",
     type: "INTERNSHIP",
     role: "Planning Intern (NYSC)",
     organisation: "Ondo State Ministry of Physical Planning and Urban Development",
